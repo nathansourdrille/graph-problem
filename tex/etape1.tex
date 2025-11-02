@@ -1,0 +1,34 @@
+\section*{Étape 1: Modéliser, définir le problème formel, associer une classe de complexité}
+
+À partir de la Figure~1, le problème peut être modélisé par le graphe \(G\) suivant : 
+
+\[
+\begin{aligned}[t]
+G &= \{ V, E, \varphi \} \\
+V &= V_r \cup V_a \cup V_m \cup V_\text{dépôt} \\
+V_r &= \{ v_i \mid i \in \llbracket 1, |\text{intersections de rues}| \rrbracket \} \\
+V_a &= \{ v_i \mid i \in \llbracket 1, |\text{adresses}| \rrbracket \} \\
+V_m &= \{ v_i \mid i \in \llbracket 1, |\text{stations de métro}| \rrbracket \} \\
+E_r &= \Bigl\{ \{v_j, v_k\} \mid \exists \text{ une rue reliant } v_j \text{ et } v_k, 
+v_j, v_k \in V, j \neq k \Bigr\}
+\end{aligned}
+\]
+
+\vspace{0.5em}
+Le graphe possède les caractéristiques suivantes :
+\begin{itemize}
+    \item \textbf{Simple}: une intersection, une adresse ou une rue ne revient pas sur elle-même.
+    \item \textbf{Connexe}: il existe toujours un chemin entre deux adresses, stations de métro ou intersections.
+    \item \textbf{Non complet}: Les intersections ne sont pas reliés à toutes les autres.
+    \item \textbf{Non étiqueté}: toutes les arêtes ont un poids égal à 1, car la Figure 1 ne fournit aucune échelle et les tronçons routiers ou le réseau de métro ne présentent aucune distance. Ainsi, le coût d'un chemin correspond au nombre d'arêtes empruntées (distance géodésique).
+    \item \textbf{Non orienté}: les tronçons routiers et les lignes de métro permettent une circulation dans les deux sens.
+\end{itemize}
+\vspace{0.5em}
+
+Le problème formel s'apparente au problème du \emph{voyageur de commerce} (TSP), qui consiste à trouver le chemin le plus court permettant de visiter une liste donnée de villes exactement une seule fois et de revenir au point de départ. Dans notre cas, il s'agit de visiter chaque adresse une seule fois. 
+
+Si l'on considère la méthode naïve qui énumère toutes les permutations possibles des \(n\) adresses, la complexité est \(O(n!)\), ce qui fait du TSP un problème NP-difficile. Il existe des algorithmes plus sophistiqués, tels que l'algorithme \emph{A*}, qui utilisent une fonction d'évaluation pour réduire le nombre de nœuds explorés, mais la complexité reste exponentielle dans le pire cas. 
+
+Dans notre situation, avec seulement quatre adresses à parcourir, il ne semble pas nécessaire d'implémenter un algorithme trop complexe, car le gain en temps serait négligeable. En revanche, pour des instances plus importantes (des dizaines ou centaines d’adresses), il serait nécessaire de recourir à des heuristiques ou à des algorithmes comme \emph{A*}, combinés à des méthodes locales d’optimisation, afin de réduire le temps de calcul tout en conservant un résultat proche de l’optimal.
+
+\includegraphics[scale=1]{Images/schemagraphe}~\\[0.1cm]

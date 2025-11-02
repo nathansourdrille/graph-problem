@@ -1,0 +1,83 @@
+\section*{Étape 4: L'adaptation}
+
+Il existe deux approches pour intégrer l'information sur l'utilisation du métro dans un trajet. La première consiste à annoter les arêtes du graphe avec des étiquettes indiquant leur type, par exemple ``rue'' ou ``métro'', et à adapter la fonction de coût en conséquence. Dans ce cas, le coût associé à chaque arête peut être ajusté pour favoriser ou pénaliser l'usage du métro, ce qui permet à l'algorithme de recherche du trajet optimal de prendre en compte l'emprunt du métro lors de la construction du chemin. Cette approche a l'avantage de rendre l'optimisation sensible à l'utilisation du métro, mais elle nécessite de définir précisément les coûts associés à chaque type de chemin.
+
+La seconde approche repose sur l'utilisation d'un simple flag binaire sur chaque arête, indiquant si celle-ci correspond au métro ou non. La fonction de coût reste inchangée et l'algorithme optimise le trajet uniquement sur la base de la distance ou du temps. Le flag permet ensuite d'annoter le trajet final pour indiquer les portions où le métro est utilisé. Cette méthode est plus simple à mettre en œuvre et permet d'obtenir clairement l'information sur le métro sans modifier la logique d'optimisation, mais elle ne permet pas d'influencer le choix du trajet en fonction de l'utilisation du métro.
+
+En cas de panne de métro, il suffit de retirer du graphe les arêtes correspondant aux lignes concernées, tout en conservant les stations intactes (\texttt{graphe\_sans\_metro.txt}). Cette modification ne concerne que la structure du graphe, l'implémentation de l'algorithme reste identique. C'est comme si on avait un autre graphe. La conséquence de cette suppression est que le trajet optimal devient légèrement plus long.
+
+\begin{table}[ht]
+    \caption{Comparaison du graphe avec métro et sans métro}
+    \label{fig:chemins}    
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Avec métro & Sans métro \\
+        \hline
+        \begin{minipage}{6cm}
+            \begin{verbatim}
+Chemin optimal (19 sommets) :
+=> Depot
+=> Bleu_fonce_marron
+=> 3_rue_marron
+=> Bleu_fonce_marron
+=> Marron_vert
+=> Station_verte
+=> Station_rouge
+=> 10_rue_rouge
+=> Rouge_vert
+=> Mauve_vert
+=> 8_rue_mauve
+=> Mauve_vert
+=> 22_rue_verte
+=> Gris_clair_vert
+=> Gris_fonce_vert
+=> Station_verte
+=> Marron_vert
+=> Bleu_fonce_marron
+=> Depot 
+            \end{verbatim}
+        \end{minipage}
+        &
+        \begin{minipage}{6cm}
+            \begin{verbatim}
+Chemin optimal (23 sommets) :
+=> Depot
+=> Bleu_fonce_marron
+=> 3_rue_marron
+=> Bleu_fonce_marron
+=> Marron_vert
+=> Station_verte
+=> Gris_fonce_vert
+=> Gris_clair_vert
+=> 22_rue_verte
+=> Mauve_vert
+=> Rouge_vert
+=> 10_rue_rouge
+=> Rouge_vert
+=> Mauve_vert
+=> 8_rue_mauve
+=> Mauve_vert
+=> 22_rue_verte
+=> Gris_clair_vert
+=> Gris_fonce_vert
+=> Station_verte
+=> Marron_vert
+=> Bleu_fonce_marron
+=> Depot
+            \end{verbatim}
+        \end{minipage} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+solution avec métro
+\includegraphics[scale=0.6]{Images/sol_avecmetro}~\\[0.1cm]
+solution sans métro
+\includegraphics[scale=0.6]{Images/sol_sansmetro}~\\[0.1cm] \\
+\textbf{Conclusion}\\
+La différence de longueur de chemin optimal dans le cas avec/sans métro n'est pas énorme (4 sommets de différence). Cependant on à un nombre très réduit d'adresses (seulement 4). Dès lors, pour une dizaine d'adresses on devrait déjà voir une différence conséquente et voir que le métro joue un rôle essentiel dans la résolution d'un chemin optimal, c'est logique car cela permet d'ajouter des arêtes clés dans le graphe, notamment les stations de métro vertes et rouges qui permettent de "couper" et ainsi éviter beaucoup d'intersections. Cependant on observe que lorsque le métro n'est pas disponible, certaines intersections sont quand mêmes délaissées.
+On constate que lorsque le métro n'est pas disponible, on revient beaucoup sur nos pas ! Alors que lorsque le métro est disponible, on effectue beaucoup plus ce qui s'apparente à un tour.
+On remarque également que les intersections centrales du graphes sont ignorés dans les 2 cas, idem pour le haut du graphe (notamment la sation de métro jaune). Tout cela est principalement dû au fait que les adresses sont plutôt excentrées sur le graphe, aucune d'elle n'est vraiment centrale, c'est à dire au niveau d'une intersection entre les lignes de métro verte et rouge. On passe clairement par la droite avant de revenir sur nos pas. \\
+Enfin, l'algorithme permet de trouver un chemin optimal instantanément ! A noter cependant que n'avons pas constaté de différence de temps/ de solution en selon l'implémentation ou non de l'algorithme NN pour initialiser la recherche de chemin.
+

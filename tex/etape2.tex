@@ -1,0 +1,65 @@
+\section*{Étape 2 : Sélection et adaptation de l’algorithme principal}
+
+Pour résoudre le problème du voyageur de commerce défini à l’étape précédente, il est nécessaire de choisir un algorithme capable de générer un trajet optimal ou quasi-optimal pour visiter toutes les adresses exactement une fois et revenir au dépôt.
+
+\subsection*{Analyse des approches possibles}
+
+Différentes stratégies sont envisagées dans la littérature pour le TSP :
+
+\begin{itemize}
+    \item \textbf{Énumération exhaustive/ Force brute} : cette approche teste toutes les permutations possibles des adresses et retient le trajet de coût minimal. Cette méthode garantit d'obtenir la solution optimale cpeendant sa complexité est factorielle \(O(n!)\), ce qui la rend inadaptée pour de grandes instances mais idéale pour un petit nombre de points.
+    \item \textbf{Algorithmes heuristiques} : ces méthodes permettent de générer rapidement des solutions approchées pour le TSP, souvent proches de l’optimal, sans explorer toutes les permutations. Parmi les plus connus :
+
+\begin{itemize}
+    \item \textbf{Plus proche voisin (Nearest Neighbor)} : on part d’un sommet de départ, puis on choisit à chaque étape l’adresse non visitée la plus proche de la dernière visitée. On répète ce processus jusqu’à avoir visité toutes les adresses, puis on retourne au point de départ. Cette méthode est très rapide mais peut donner une solution sous-optimale, notamment si le graphe contient des “longues distances” isolées.
+    
+    \item \textbf{2-opt} : cette heuristique commence par un tour initial (par exemple généré aléatoirement ou par plus proche voisin) et améliore progressivement le trajet. Elle sélectionne deux arêtes du tour et les “inverse” pour reconnecter le parcours de façon différente. Si cette modification réduit la longueur totale, le nouveau tour est conservé. L’opération est répétée jusqu’à ce qu’aucune amélioration ne soit possible. Cette méthode corrige efficacement les croisements et améliore la solution initiale.
+    
+    \item \textbf{3-opt} : extension de 2-opt, cette méthode considère trois arêtes à inverser et reconnecte les segments de toutes les manières possibles pour réduire la longueur totale. Elle est plus coûteuse en calcul que 2-opt mais peut fournir de meilleures solutions, surtout sur des graphes plus grands ou complexes.
+\end{itemize}
+\item \textbf{Algorithmes informés} : ces algorithmes utilisent des \emph{heuristiques}, c'est-à-dire des fonctions ou règles permettant d’estimer le coût restant pour atteindre l’objectif à partir d’un état donné.  
+Dans le cas de l’algorithme \emph{A*}, l’heuristique sert à évaluer la distance approximative jusqu’au but, ce qui permet de prioriser l’exploration des chemins les plus prometteurs et ainsi de réduire considérablement le nombre de nœuds explorés.  
+Cette approche ne garantit pas toujours la solution optimale si l’heuristique n’est pas admissible, mais elle est extrêmement efficace pour les graphes de grande taille ou pour les problèmes où l’espace de recherche est vaste.
+
+
+Pour notre problème spécifique, avec seulement quatre adresses, la complexité de l’énumération exhaustive est parfaite. Cependant il est plus intéressant d'utiliser un algorithme un peu plus réfléchi car il est rare de rencontrer un problème avec si peu d'adresses à visiter. Ce qui est intéressant c'est de faire la chose suivante: utiliser l'algorithme 2-opt car il est très rapide, facile à implémenter/ comprendre et donne une solution optimale et de générer le tour initial avec Nearest Neighbor. En résumé: on génère un tour initial avec Nearest Neighbor et on applique 2-opt pour l'optimiser.
+
+\subsection*{Pseudo-code de l'algorithme choisi}
+
+\begin{algorithm}[H]
+\caption{TSP avec Nearest Neighbor + 2-opt}
+\begin{algorithmic}[1]
+\Procedure{TSP-2opt-NN}{$V_a, V_\text{dépôt}$}
+    \State \textbf{Phase d'initialisation: Nearest Neighbor}
+    \State $nonVisité \gets V_a$
+    \State $tour \gets [V_\text{dépôt}]$
+    \State $courant \gets V_\text{dépôt}$
+    \While{$nonVisité \neq \emptyset$}
+        \State $prochain \gets \text{adresse la plus proche de } courant \text{ dans } nonVisité$
+        \State Ajouter $prochain$ à $tour$
+        \State Retirer $prochain$ de $nonVisité$
+        \State $courant \gets prochain$
+    \EndWhile
+    \State Ajouter $V_\text{dépôt}$ à $tour$
+
+    \State \textbf{Phrase d'optimisation du tour: 2-opt}
+    \Repeat
+        \State $amélioration \gets faux$
+        \ForAll{paires d'arêtes $(i,j)$ dans $tour$}
+            \State $nouveau\_tour \gets tour$ avec les arêtes $i$ et $j$ inversées
+            \If{$longueur(nouveau\_tour) < longueur(tour)$}
+                \State $tour \gets nouveau\_tour$
+                \State $amélioration \gets vrai$
+            \EndIf
+        \EndFor
+    \Until{$amélioration = faux$}
+
+    \State \Return $tour$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+
+
+
+

@@ -1,0 +1,9 @@
+\section*{Étape 3: L'implémentation}
+
+L’algorithme résout le problème du voyageur de commerce en deux étapes.
+La première étape, Nearest Neighbor, construit un tour initial en partant du dépôt et en ajoutant à chaque fois le point le plus proche parmi ceux non visités. Cette approche rapide génère un parcours valide, mais pas forcément optimal.
+La seconde étape, 2-opt, améliore ce tour en testant toutes les paires d’arêtes et en inversant le segment entre elles si cela réduit la longueur totale.
+On répète cette optimisation jusqu’à ce qu’aucune amélioration ne soit possible, obtenant ainsi un tour localement optimal.
+L’implémentation Java crée d’abord un graphe complet pour calculer rapidement les distances entre toutes les adresses, puis applique Nearest Neighbor et 2-opt.
+Enfin, le tour optimisé est reconverti en chemin sur le graphe original, garantissant que le trajet final suit les routes réelles.
+Cette combinaison d’approches heuristiques permet de générer un bon compromis entre rapidité et qualité du tour.
