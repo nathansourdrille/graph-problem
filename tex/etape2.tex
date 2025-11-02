@@ -20,6 +20,7 @@ Différentes stratégies sont envisagées dans la littérature pour le TSP :
 \item \textbf{Algorithmes informés} : ces algorithmes utilisent des \emph{heuristiques}, c'est-à-dire des fonctions ou règles permettant d’estimer le coût restant pour atteindre l’objectif à partir d’un état donné.  
 Dans le cas de l’algorithme \emph{A*}, l’heuristique sert à évaluer la distance approximative jusqu’au but, ce qui permet de prioriser l’exploration des chemins les plus prometteurs et ainsi de réduire considérablement le nombre de nœuds explorés.  
 Cette approche ne garantit pas toujours la solution optimale si l’heuristique n’est pas admissible, mais elle est extrêmement efficace pour les graphes de grande taille ou pour les problèmes où l’espace de recherche est vaste.
+\end{itemize}
 
 
 Pour notre problème spécifique, avec seulement quatre adresses, la complexité de l’énumération exhaustive est parfaite. Cependant il est plus intéressant d'utiliser un algorithme un peu plus réfléchi car il est rare de rencontrer un problème avec si peu d'adresses à visiter. Ce qui est intéressant c'est de faire la chose suivante: utiliser l'algorithme 2-opt car il est très rapide, facile à implémenter/ comprendre et donne une solution optimale et de générer le tour initial avec Nearest Neighbor. En résumé: on génère un tour initial avec Nearest Neighbor et on applique 2-opt pour l'optimiser.

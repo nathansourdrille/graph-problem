@@ -71,10 +71,20 @@ Chemin optimal (23 sommets) :
     \end{tabular}
 \end{table}
 
-solution avec métro
-\includegraphics[scale=0.6]{Images/sol_avecmetro}~\\[0.1cm]
-solution sans métro
-\includegraphics[scale=0.6]{Images/sol_sansmetro}~\\[0.1cm] \\
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=1]{../Images/sol_avecmetro}
+  \caption{Solution avec métro.}
+  \label{fig:graphe_avec_metro}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=1]{../Images/sol_sansmetro}
+  \caption{Solution sans métro.}
+  \label{fig:graphe_sans_metro}
+\end{figure}
+
 \textbf{Conclusion}\\
 La différence de longueur de chemin optimal dans le cas avec/sans métro n'est pas énorme (4 sommets de différence). Cependant on à un nombre très réduit d'adresses (seulement 4). Dès lors, pour une dizaine d'adresses on devrait déjà voir une différence conséquente et voir que le métro joue un rôle essentiel dans la résolution d'un chemin optimal, c'est logique car cela permet d'ajouter des arêtes clés dans le graphe, notamment les stations de métro vertes et rouges qui permettent de "couper" et ainsi éviter beaucoup d'intersections. Cependant on observe que lorsque le métro n'est pas disponible, certaines intersections sont quand mêmes délaissées.
 On constate que lorsque le métro n'est pas disponible, on revient beaucoup sur nos pas ! Alors que lorsque le métro est disponible, on effectue beaucoup plus ce qui s'apparente à un tour.

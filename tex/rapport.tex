@@ -5,12 +5,15 @@
 \usepackage[T1]{fontenc}
 \usepackage{csquotes}
 
+\usepackage{float}
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{fancyhdr}
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{changepage} 
 \usepackage{hyperref}
+\usepackage{listings}
+\lstset{inputencoding=utf8, extendedchars=true}
 
 \hypersetup{
     colorlinks = true,
@@ -49,7 +52,7 @@
 
 \renewcommand{\headrulewidth}{0pt} 
 \fancyfoot[C]{\thepage}
-\fancyfoot[R]{\includegraphics[width=1.5cm]{Images/logoInsaRouen.jpg}}
+\fancyfoot[R]{\includegraphics[width=1.5cm]{../Images/logoInsaRouen.jpg}}
 
 \setlength{\footskip}{20pt}
 
@@ -59,10 +62,11 @@
 \makeatother
 
 \begin{document}
+\pagenumbering{arabic}
 
 \begin{titlepage}
     \centering
-    \includegraphics[scale=0.3]{Images/logoInsaRouen.jpg}\\[0.3cm]
+    \includegraphics[scale=0.3]{../Images/logoInsaRouen.jpg}\\[0.3cm]
     \textsc{\LARGE Institut National des Sciences Appliquées}\\[0.1cm]
     \textsc{\LARGE Rouen Normandie}\\[1cm]
 
@@ -71,7 +75,8 @@
 
     \large
     Fouad \textsc{Bellili}\\
-    Nathan \textsc{Sourdrille}\\[2cm]
+    Nathan \textsc{Sourdrille}\\[0.5cm]
+    Octobre 2025\\[2cm]
     
     L’objectif de ce projet est de répondre à la demande d’une entreprise souhaitant optimiser son trajet de livraison depuis son dépôt.  
 L’entreprise possède un trajet standard à respecter. L’objectif ici est de trouver le chemin le plus court passant par chaque adresse et revenant au dépôt, en prenant en compte les différentes options disponibles : le réseau routier et le métro.
@@ -81,10 +86,10 @@ L’entreprise possède un trajet standard à respecter. L’objectif ici est de
 
 \pagestyle{fancy}
 
-\input{tex/etape1.tex}
-\input{tex/etape2.tex}
-\input{tex/etape3.tex}
-\input{tex/etape4.tex}
+\input{etape1.tex}
+\input{etape2.tex}
+\input{etape3.tex}
+\input{etape4.tex}
 
 \end{document}
 
