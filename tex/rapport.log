@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.1)  2 NOV 2025 01:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.1)  2 NOV 2025 23:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -695,6 +695,18 @@ Package csquotes Info: Redefining alias 'default' -> 'french'.
 
 LaTeX Warning: Label `fig:graphe_sans_metro' multiply defined.
 
+
+LaTeX Warning: Label `fig:graphe_sans_metro' multiply defined.
+
+
+LaTeX Warning: Label `fig:graphe_sans_metro' multiply defined.
+
+
+LaTeX Warning: Label `fig:graphe_sans_metro' multiply defined.
+
+
+LaTeX Warning: Label `fig:graphe_sans_metro' multiply defined.
+
 )
 \openout1 = `rapport.aux'.
 
@@ -846,25 +858,34 @@ Overfull \hbox (240.8224pt too wide) in paragraph at lines 36--37
  [][] 
  []
 
-) (./etape2.tex
 File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
 <use ../Images/logoInsaRouen.jpg>
-Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 1.
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 40.
 (pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1 \section
-            *{Étape 2 : Sélection et adaptation de l’algorithme principal}
-[1
+l.40 
+      [1
 
 ]
+<../Images/numerotation.png, id=31, 398.08725pt x 342.078pt>
+File: ../Images/numerotation.png Graphic file (type png)
+<use ../Images/numerotation.png>
+Package pdftex.def Info: ../Images/numerotation.png  used on input line 43.
+(pdftex.def)             Requested size: 398.08627pt x 342.07715pt.
+) (./etape2.tex
 File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
 <use ../Images/logoInsaRouen.jpg>
-Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 15.
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 1.
 (pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
  [2 <../Images/schemagraphe.png>]
+File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
+<use ../Images/logoInsaRouen.jpg>
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 17.
+(pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
+ [3 <../Images/numerotation.png>]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 31.
 
@@ -900,58 +921,116 @@ File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
 <use ../Images/logoInsaRouen.jpg>
 Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 62.
 (pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
-[3]) (./etape3.tex) (./etape4.tex
+[4]) (./etape3.tex
+<../Images/e3.png, id=52, 469.755pt x 129.48375pt>
+File: ../Images/e3.png Graphic file (type png)
+<use ../Images/e3.png>
+Package pdftex.def Info: ../Images/e3.png  used on input line 11.
+(pdftex.def)             Requested size: 140.92758pt x 38.84541pt.
+<../Images/e4.png, id=53, 839.135pt x 852.18375pt>
+File: ../Images/e4.png Graphic file (type png)
+<use ../Images/e4.png>
+Package pdftex.def Info: ../Images/e4.png  used on input line 17.
+(pdftex.def)             Requested size: 251.74243pt x 255.65709pt.
 File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
 <use ../Images/logoInsaRouen.jpg>
-Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 4.
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 20.
 (pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
- [4]
+ [5]
+<../Images/e5.png, id=62, 851.18pt x 509.905pt>
+File: ../Images/e5.png Graphic file (type png)
+<use ../Images/e5.png>
+Package pdftex.def Info: ../Images/e5.png  used on input line 23.
+(pdftex.def)             Requested size: 255.35596pt x 152.97267pt.
+) (./etape4.tex
+File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
+<use ../Images/logoInsaRouen.jpg>
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 1.
+(pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
+ [6 <../Images/e3.png> <../Images/e4.png> <../Images/e5.png>]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 7
 .
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
+ (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-<../Images/sol_avecmetro.png, id=54, 693.792pt x 433.62pt>
+Overfull \hbox (4.69298pt too wide) in paragraph at lines 42--42
+[]\T1/cmtt/m/n/10.95 Nombre de noeuds parcourus : 19[] 
+ []
+
+
+Overfull \hbox (10.35135pt too wide) in paragraph at lines 42--42
+[]\T1/cmtt/m/n/10.95 3. Noeud_32_Station_3_rue_Marron[] 
+ []
+
+
+Overfull \hbox (10.35135pt too wide) in paragraph at lines 42--42
+[]\T1/cmtt/m/n/10.95 8. Noeud_34_Station_10_rue_Rouge[] 
+ []
+
+
+Overfull \hbox (10.35135pt too wide) in paragraph at lines 42--42
+[]\T1/cmtt/m/n/10.95 11. Noeud_35_Station_8_rue_Mauve[] 
+ []
+
+
+Overfull \hbox (16.00972pt too wide) in paragraph at lines 42--42
+[]\T1/cmtt/m/n/10.95 13. Noeud_33_Station_22_rue_Verte[] 
+ []
+
+
+Overfull \hbox (4.69298pt too wide) in paragraph at lines 72--72
+[]\T1/cmtt/m/n/10.95 Nombre de noeuds parcourus : 24[] 
+ []
+
+
+Overfull \hbox (10.35135pt too wide) in paragraph at lines 72--72
+[]\T1/cmtt/m/n/10.95 3. Noeud_32_Station_3_rue_Marron[] 
+ []
+
+
+Overfull \hbox (10.35135pt too wide) in paragraph at lines 72--72
+[]\T1/cmtt/m/n/10.95 9. Noeud_33_Station_22_rue_Verte[] 
+ []
+
+
+Overfull \hbox (10.35135pt too wide) in paragraph at lines 72--72
+[]\T1/cmtt/m/n/10.95 11. Noeud_35_Station_8_rue_Mauve[] 
+ []
+
+
+Overfull \hbox (16.00972pt too wide) in paragraph at lines 72--72
+[]\T1/cmtt/m/n/10.95 14. Noeud_34_Station_10_rue_Rouge[] 
+ []
+
+<../Images/sol_avecmetro.png, id=74, 398.08725pt x 342.078pt>
 File: ../Images/sol_avecmetro.png Graphic file (type png)
 <use ../Images/sol_avecmetro.png>
-Package pdftex.def Info: ../Images/sol_avecmetro.png  used on input line 76.
-(pdftex.def)             Requested size: 693.7903pt x 433.61894pt.
-
-Overfull \hbox (240.8224pt too wide) in paragraph at lines 76--77
- [][] 
- []
+Package pdftex.def Info: ../Images/sol_avecmetro.png  used on input line 80.
+(pdftex.def)             Requested size: 398.08627pt x 342.07715pt.
+File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
+<use ../Images/logoInsaRouen.jpg>
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 84.
+(pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
+[7]
+Overfull \vbox (63.33554pt too high) has occurred while \output is active []
 
 File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
 <use ../Images/logoInsaRouen.jpg>
-Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 80.
+Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 84.
 (pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
-[5]
-<../Images/sol_sansmetro.png, id=61, 693.792pt x 433.62pt>
+
+[8 <../Images/sol_avecmetro.png>]
+<../Images/sol_sansmetro.png, id=88, 398.08725pt x 342.078pt>
 File: ../Images/sol_sansmetro.png Graphic file (type png)
 <use ../Images/sol_sansmetro.png>
-Package pdftex.def Info: ../Images/sol_sansmetro.png  used on input line 83.
-(pdftex.def)             Requested size: 693.7903pt x 433.61894pt.
-
-Overfull \hbox (240.8224pt too wide) in paragraph at lines 83--84
- [][] 
- []
-
-File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
-<use ../Images/logoInsaRouen.jpg>
-Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 87.
-(pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
-[6 <../Images/sol_avecmetro.png>])
+Package pdftex.def Info: ../Images/sol_sansmetro.png  used on input line 87.
+(pdftex.def)             Requested size: 398.08627pt x 342.07715pt.
+)
 File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
 <use ../Images/logoInsaRouen.jpg>
 Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 94.
 (pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
- [7 <../Images/sol_sansmetro.png>]
-File: ../Images/logoInsaRouen.jpg Graphic file (type jpg)
-<use ../Images/logoInsaRouen.jpg>
-Package pdftex.def Info: ../Images/logoInsaRouen.jpg  used on input line 94.
-(pdftex.def)             Requested size: 42.67912pt x 10.91805pt.
- [8]
+ [9 <../Images/sol_sansmetro.png>]
 (./rapport.aux)
 
 LaTeX Warning: There were multiply-defined labels.
@@ -963,13 +1042,13 @@ Package logreq Info: Writing requests to 'rapport.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 22667 strings out of 480104
- 380908 string characters out of 5892285
- 1110717 words of memory out of 5000000
- 40324 multiletter control sequences out of 15000+600000
+ 22716 strings out of 480104
+ 381916 string characters out of 5892285
+ 1111719 words of memory out of 5000000
+ 40364 multiletter control sequences out of 15000+600000
  486027 words of font info for 65 fonts, out of 8000000 for 9000
  81 hyphenation exceptions out of 8191
- 60i,14n,68p,769b,1761s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,14n,68p,887b,1761s stack positions out of 5000i,500n,10000p,200000b,80000s
  </home/nathan/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.60
 0pk> </home/nathan/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0900.
 600pk> </home/nathan/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx120
@@ -989,10 +1068,10 @@ s/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/stmaryrd/stmary10.pfb>
-Output written on rapport.pdf (9 pages, 296148 bytes).
+Output written on rapport.pdf (10 pages, 534983 bytes).
 PDF statistics:
- 495 PDF objects out of 1000 (max. 8388607)
- 120 compressed objects within 2 object streams
- 20 named destinations out of 1000 (max. 500000)
- 21 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 518 PDF objects out of 1000 (max. 8388607)
+ 128 compressed objects within 2 object streams
+ 25 named destinations out of 1000 (max. 500000)
+ 41 words of extra memory for PDF output out of 10000 (max. 10000000)
 

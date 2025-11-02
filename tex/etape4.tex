@@ -6,6 +6,8 @@ La seconde approche repose sur l'utilisation d'un simple flag binaire sur chaque
 
 En cas de panne de métro, il suffit de retirer du graphe les arêtes correspondant aux lignes concernées, tout en conservant les stations intactes (\texttt{graphe\_sans\_metro.txt}). Cette modification ne concerne que la structure du graphe, l'implémentation de l'algorithme reste identique. C'est comme si on avait un autre graphe. La conséquence de cette suppression est que le trajet optimal devient légèrement plus long.
 
+L'implémentation d'un algorithme DFS donne le même résultat pour la présence de métro est non car il explore tous les sommets atteignables depuis le départ en profondeur, et fait des allers-retours pour revenir sur les sommets précédents. Il ne cherche pas à minimiser le nombre de sommets visités ni le chemin optimal: il suit les arêtes existantes de mainière systématique. Donc il était nécessaire d'implémenter un algorithme de 2opt.
+
 \begin{table}[ht]
     \caption{Comparaison du graphe avec métro et sans métro}
     \label{fig:chemins}    
@@ -16,55 +18,57 @@ En cas de panne de métro, il suffit de retirer du graphe les arêtes correspond
         \hline
         \begin{minipage}{6cm}
             \begin{verbatim}
-Chemin optimal (19 sommets) :
-=> Depot
-=> Bleu_fonce_marron
-=> 3_rue_marron
-=> Bleu_fonce_marron
-=> Marron_vert
-=> Station_verte
-=> Station_rouge
-=> 10_rue_rouge
-=> Rouge_vert
-=> Mauve_vert
-=> 8_rue_mauve
-=> Mauve_vert
-=> 22_rue_verte
-=> Gris_clair_vert
-=> Gris_fonce_vert
-=> Station_verte
-=> Marron_vert
-=> Bleu_fonce_marron
-=> Depot 
+Nombre de noeuds parcourus : 19
+1. Depot
+2. Noeud_1
+3. Noeud_32_Station_3_rue_Marron
+4. Noeud_1
+5. Noeud_2
+6. Noeud_21_Metro
+7. Noeud_22_Metro
+8. Noeud_34_Station_10_rue_Rouge
+9. Noeud_12
+10. Noeud_11
+11. Noeud_35_Station_8_rue_Mauve
+12. Noeud_11
+13. Noeud_33_Station_22_rue_Verte
+14. Noeud_4
+15. Noeud_3
+16. Noeud_21_Metro
+17. Noeud_2
+18. Noeud_1
+19. Depot
+
             \end{verbatim}
         \end{minipage}
         &
         \begin{minipage}{6cm}
             \begin{verbatim}
-Chemin optimal (23 sommets) :
-=> Depot
-=> Bleu_fonce_marron
-=> 3_rue_marron
-=> Bleu_fonce_marron
-=> Marron_vert
-=> Station_verte
-=> Gris_fonce_vert
-=> Gris_clair_vert
-=> 22_rue_verte
-=> Mauve_vert
-=> Rouge_vert
-=> 10_rue_rouge
-=> Rouge_vert
-=> Mauve_vert
-=> 8_rue_mauve
-=> Mauve_vert
-=> 22_rue_verte
-=> Gris_clair_vert
-=> Gris_fonce_vert
-=> Station_verte
-=> Marron_vert
-=> Bleu_fonce_marron
-=> Depot
+Nombre de noeuds parcourus : 24
+1. Depot
+2. Noeud_1
+3. Noeud_32_Station_3_rue_Marron
+4. Noeud_1
+5. Noeud_2
+6. Noeud_21_Metro
+7. Noeud_3
+8. Noeud_4
+9. Noeud_33_Station_22_rue_Verte
+10. Noeud_11
+11. Noeud_35_Station_8_rue_Mauve
+12. Noeud_11
+13. Noeud_12
+14. Noeud_34_Station_10_rue_Rouge
+15. Noeud_22_Metro
+16. Noeud_10
+17. Noeud_8
+18. Noeud_7
+19. Noeud_5
+20. Noeud_3
+21. Noeud_21_Metro
+22. Noeud_2
+23. Noeud_1
+24. Depot
             \end{verbatim}
         \end{minipage} \\
         \hline

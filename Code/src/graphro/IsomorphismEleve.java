@@ -38,9 +38,51 @@ public class IsomorphismEleve{
         Vector<PairOfNodes> partialMatching = new Vector<>();
         LinkedList<Sommet> unusedNodesV1 = new LinkedList<>(V1);
         LinkedList<Sommet> unusedNodesV2 = new LinkedList<>(V2);
-        return isIsomorphicR(g1,g2,partialMatching,unusedNodesV1,unusedNodesV2);
+        return isIsomorphicV2(g1,g2,partialMatching,unusedNodesV1,unusedNodesV2);
     }
 
+    private static Boolean isIsomorphicV2(Graphe g1, Graphe g2,
+                                         Vector<PairOfNodes> partialMatching,
+                                         LinkedList<Sommet> unusedNodesV1,
+                                         LinkedList<Sommet> unusedNodesV2){
+              
+        if (unusedNodesV1.isEmpty() && unusedNodesV2.isEmpty()){
+            if(testMatching(g1,g2,partialMatching)){
+                return true;
+            }
+            else
+                return false; 
+        }
+
+        Sommet nodeToMatch = unusedNodesV1.pollFirst();
+            
+        for(Sommet matchedNode :unusedNodesV2){
+            if (g1.degre(nodeToMatch)==g2.degre(matchedNode)){
+                PairOfNodes matcheds = new PairOfNodes();
+                matcheds.u = nodeToMatch;
+                matcheds.v = matchedNode;
+                Vector<PairOfNodes> rPartialMatching;
+                rPartialMatching = (Vector<PairOfNodes>)partialMatching.clone();
+                    
+                rPartialMatching.add(matcheds);
+                LinkedList<Sommet> rUnusedNodesV2;
+                rUnusedNodesV2 = (LinkedList<Sommet>) unusedNodesV2.clone();
+                rUnusedNodesV2.remove(matchedNode);
+
+                LinkedList<Sommet> rUnusedNodesV1;
+                rUnusedNodesV1 = (LinkedList<Sommet>) unusedNodesV1.clone();
+                rUnusedNodesV1.remove(nodeToMatch);
+
+                Boolean res = isIsomorphicR(g1,g2,rPartialMatching,rUnusedNodesV1,rUnusedNodesV2);
+                if (res == true){
+                    return true;
+                }
+            }
+            
+        }
+        
+        return false;
+    }
     
 
     private static Boolean isIsomorphicR(Graphe g1, Graphe g2,
@@ -53,7 +95,7 @@ public class IsomorphismEleve{
                 return true;
             }
             else
-                return false;
+                return false; 
         }
 
         Sommet nodeToMatch = unusedNodesV1.pollFirst();
@@ -119,3 +161,4 @@ public class IsomorphismEleve{
     }
 
 }
+

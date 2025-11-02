@@ -1,95 +1,67 @@
-# Définition des sommets (V <nom_sommet> <estIntersection>)
+# Sommets nomemclature: V nom estDansUneIntersection
+
+#Depot
 V Depot false
 
-V 8_rue_mauve false
-V 10_rue_rouge false
-V 22_rue_verte false
-V 3_rue_marron false
+#Stations
+V Noeud_35_Station_8_rue_Mauve false
+V Noeud_34_Station_10_rue_Rouge false
+V Noeud_33_Station_22_rue_Verte false
+V Noeud_32_Station_3_rue_Marron false
 
-V Station_jaune true
-V Station_rouge true
-V Station_verte true
+#Metros
+V Noeud_23_Metro true
+V Noeud_22_Metro true
+V Noeud_21_Metro true
 
-# Bleu clair
-V Bleu_clair_gris_fonce true
-V Bleu_clair_rouge true
+#Intersections
+V Noeud_1 true
+V Noeud_2 true
+V Noeud_3 true
+V Noeud_4 true
+V Noeud_5 true
+V Noeud_6 true
+V Noeud_7 true
+V Noeud_8 true
+V Noeud_9 true
+V Noeud_10 true
+V Noeud_11 true
+V Noeud_12 true
+V Noeud_13 true
+V Noeud_14 true
 
-# Bleu foncé
-V Bleu_fonce_marron true
+# Arêtes nomemclature: E noeud1 noeud2 coût
 
-# Gris clair
-V Gris_clair_vert true
-V Gris_clair_rose true
+E Depot Noeud_1 1
+E Noeud_1 Noeud_2 1
+E Noeud_2 Noeud_21_Metro 1
+E Noeud_3 Noeud_21_Metro 1
+E Noeud_3 Noeud_4 1
+E Noeud_3 Noeud_5 1
+E Noeud_4 Noeud_6 1
+E Noeud_5 Noeud_3 1
+E Noeud_5 Noeud_6 1
+E Noeud_5 Noeud_7 1
+E Noeud_6 Noeud_4 1
+E Noeud_6 Noeud_5 1
+E Noeud_7 Noeud_5 1
+E Noeud_7 Noeud_8 1
+E Noeud_7 Noeud_9 1
+E Noeud_8 Noeud_7 1
+E Noeud_8 Noeud_10 1
+E Noeud_9 Noeud_7 1
+E Noeud_9 Noeud_10 1
+E Noeud_10 Noeud_8 1
+E Noeud_10 Noeud_9 1
+E Noeud_10 Noeud_22_Metro 1
+E Noeud_22_Metro Noeud_34_Station_10_rue_Rouge 1
+E Noeud_34_Station_10_rue_Rouge Noeud_12 1
+E Noeud_4 Noeud_33_Station_22_rue_Verte 1
+E Noeud_33_Station_22_rue_Verte Noeud_11 1
+E Noeud_11 Noeud_12 1
+E Noeud_12 Noeud_13 1
+E Noeud_13 Noeud_23_Metro 1
+E Noeud_23_Metro Noeud_35_Station_8_rue_Mauve 1
+E Noeud_35_Station_8_rue_Mauve Noeud_11 1
+E Noeud_32_Station_3_rue_Marron Noeud_1 1
 
-# Gris foncé
-V Gris_fonce_vert true
-V Gris_fonce_rose true
-V Gris_fonce_orange true
-V Gris_fonce_mauve true
-
-# Jaune
-V Jaune_mauve true
-
-# Marron
-V Marron_vert true
-
-# Mauve
-V Mauve_vert true
-
-# Orange
-V Orange_rouge true
-
-# Rose
-
-# Rouge
-V Rouge_vert true
-
-# Vert
-
-# Définition des arêtes (E <source> <destination> <coût>)
-# Bleu clair
-E Bleu_clair_gris_fonce Bleu_clair_rouge 1
-
-# Bleu foncé
-E Depot Bleu_fonce_marron 1
-
-# Gris clair
-E Gris_clair_vert Gris_clair_rose 1
-
-# Gris foncé
-E Gris_fonce_vert Gris_fonce_rose 1
-E Gris_fonce_rose Gris_fonce_orange 1
-E Gris_fonce_orange Bleu_clair_gris_fonce 1
-E Bleu_clair_gris_fonce Gris_fonce_mauve 1
-
-# Jaune
-E Jaune_mauve Station_jaune 1
-
-# Marron
-E 3_rue_marron Bleu_fonce_marron 1
-E Bleu_fonce_marron Marron_vert 1
-
-# Mauve
-E Gris_fonce_mauve Jaune_mauve 1
-E Jaune_mauve 8_rue_mauve 1
-E 8_rue_mauve Mauve_vert 1
-
-# Orange
-E Gris_fonce_orange Orange_rouge 1
-
-# Rose
-E Gris_clair_rose Gris_fonce_rose 1
-
-# Rouge
-E Orange_rouge Bleu_clair_rouge 1 
-E Bleu_clair_rouge Station_rouge 1
-E Station_rouge 10_rue_rouge 1
-E 10_rue_rouge Rouge_vert 1
-
-# Vert
-E Marron_vert Station_verte 1
-E Station_verte Gris_fonce_vert 1
-E Gris_fonce_vert Gris_clair_vert 1
-E Gris_clair_vert 22_rue_verte 1
-E 22_rue_verte Mauve_vert 1
-E Mauve_vert Rouge_vert 1

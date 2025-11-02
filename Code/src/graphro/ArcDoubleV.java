@@ -66,3 +66,4 @@ public class ArcDoubleV {
         return str.hashCode();
     }
 }
+

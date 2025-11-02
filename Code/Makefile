@@ -1,7 +1,17 @@
-compil: GraphROEleve.class
+SRC_DIR = ./src
+BIN_DIR = ./classes
 
-GraphROEleve.class:src/graphro/*java
-	javac --source-path ./src --class-path ./classes -d ./classes ./src/graphro/GraphROEleve.java
+SRC = $(wildcard $(SRC_DIR)/graphro/*.java)
+CLASSES = $(patsubst $(SRC_DIR)/%.java,$(BIN_DIR)/%.class,$(SRC))
 
-run: classes/graphro/GraphROEleve.class
-	java -classpath ./classes/ graphro.GraphROEleve
+compil: $(CLASSES)
+
+$(BIN_DIR)/%.class: $(SRC_DIR)/%.java
+	javac -d $(BIN_DIR) -sourcepath $(SRC_DIR) -classpath $(BIN_DIR) $<
+
+run: compil
+	java -classpath $(BIN_DIR) graphro.GraphROEleve
+
+clean:
+	rm -rf $(BIN_DIR)/*
+

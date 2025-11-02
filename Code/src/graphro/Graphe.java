@@ -36,3 +36,4 @@ public abstract class Graphe {
     public abstract int degre(Sommet s);
 
 }
+

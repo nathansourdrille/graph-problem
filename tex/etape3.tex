@@ -1,9 +1,32 @@
 \section*{Étape 3: L'implémentation}
 
-L’algorithme résout le problème du voyageur de commerce en deux étapes.
-La première étape, Nearest Neighbor, construit un tour initial en partant du dépôt et en ajoutant à chaque fois le point le plus proche parmi ceux non visités. Cette approche rapide génère un parcours valide, mais pas forcément optimal.
-La seconde étape, 2-opt, améliore ce tour en testant toutes les paires d’arêtes et en inversant le segment entre elles si cela réduit la longueur totale.
-On répète cette optimisation jusqu’à ce qu’aucune amélioration ne soit possible, obtenant ainsi un tour localement optimal.
-L’implémentation Java crée d’abord un graphe complet pour calculer rapidement les distances entre toutes les adresses, puis applique Nearest Neighbor et 2-opt.
-Enfin, le tour optimisé est reconverti en chemin sur le graphe original, garantissant que le trajet final suit les routes réelles.
-Cette combinaison d’approches heuristiques permet de générer un bon compromis entre rapidité et qualité du tour.
+Dans notre implémentation de l’algorithme pour le problème du voyageur de commerce, nous combinons deux heuristiques complémentaires. La première étape, Nearest Neighbor, construit un tour initial en partant du dépôt et en ajoutant successivement le point le plus proche parmi ceux qui n’ont pas encore été visités. Cette méthode rapide garantit un parcours valide couvrant toutes les adresses, mais le tour obtenu n’est pas nécessairement optimal. La seconde étape, 2-opt, cherche à améliorer ce tour en examinant toutes les paires de noeuds et en inversant l’ordre des noeuds situés entre ces paires si cette modification réduit la longueur totale du tour. Ce processus est répété jusqu’à ce qu’aucune inversion ne permette de diminuer davantage le coût, produisant ainsi un tour localement optimal.
+
+Cependant, cette optimisation agit uniquement sur l’ordre des nœuds et ne prend pas en compte les arcs réels du graphe, ce qui peut théoriquement créer des séquences “impossibles” entre deux nœuds non connectés directement. Pour corriger ce problème, le tour optimisé est ensuite reconverti en chemin réel sur le graphe original grâce à un calcul de plus court chemin (algorithme de Dijkstra) entre chaque paire de nœuds consécutifs. Cette étape garantit que le trajet final suit uniquement des arcs existants, respectant toutes les connexions du graphe et évitant les sauts impossibles.
+
+A force, cet algorithme nous a permis de déterminer le chemin optimal.
+L'étape de reconstruction de chemin a poser quelques problèmes comme on le voit dans les extraits ci-dessous:
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.3]{../Images/e3}
+  \caption{mauvaise résolution 1}
+  \label{fig:graphe_sans_metro}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.3]{../Images/e4}
+  \caption{mauvaise résolution 2}
+  \label{fig:graphe_sans_metro}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.3]{../Images/e5}
+  \caption{mauvaise résolution 3}
+  \label{fig:graphe_sans_metro}
+\end{figure}
+
+Dans notre implémentation combinant Nearest Neighbor et 2-opt pour le problème du voyageur de commerce, certaines séquences de nœuds peuvent sembler ne pas correspondre à des connexions directes dans le graphe, comme un passage direct du nœud 5 au nœud 12. Ce phénomène vient de la phase 2-opt, qui réorganise l’ordre des nœuds pour réduire le coût total sans vérifier la faisabilité des arcs.
+
+Cette imprécision est corrigée lors de la reconstruction du chemin complet : l’algorithme utilise Dijkstra pour générer la séquence réelle de nœuds entre chaque paire de points. Ainsi, même si 2-opt propose virtuellement un saut impossible, Dijkstra trouve un chemin réalisable respectant toutes les arêtes existantes.
+
+En résumé, l’optimisation peut créer des séquences “théoriquement impossibles”, mais la reconstruction avec Dijkstra garantit que le trajet final reste valide et réalisable dans le graphe.
