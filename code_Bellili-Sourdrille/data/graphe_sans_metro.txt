@@ -1,0 +1,67 @@
+# Sommets nomemclature: V nom estDansUneIntersection
+
+#Depot
+V Depot false
+
+#Stations
+V Noeud_35_Station_8_rue_Mauve false
+V Noeud_34_Station_10_rue_Rouge false
+V Noeud_33_Station_22_rue_Verte false
+V Noeud_32_Station_3_rue_Marron false
+
+#Metros
+V Noeud_23_Metro true
+V Noeud_22_Metro true
+V Noeud_21_Metro true
+
+#Intersections
+V Noeud_1 true
+V Noeud_2 true
+V Noeud_3 true
+V Noeud_4 true
+V Noeud_5 true
+V Noeud_6 true
+V Noeud_7 true
+V Noeud_8 true
+V Noeud_9 true
+V Noeud_10 true
+V Noeud_11 true
+V Noeud_12 true
+V Noeud_13 true
+V Noeud_14 true
+
+# Arêtes nomemclature: E noeud1 noeud2 coût
+
+E Depot Noeud_1 1
+E Noeud_1 Noeud_2 1
+E Noeud_2 Noeud_21_Metro 1
+E Noeud_3 Noeud_21_Metro 1
+E Noeud_3 Noeud_4 1
+E Noeud_3 Noeud_5 1
+E Noeud_4 Noeud_6 1
+E Noeud_5 Noeud_3 1
+E Noeud_5 Noeud_6 1
+E Noeud_5 Noeud_7 1
+E Noeud_6 Noeud_4 1
+E Noeud_6 Noeud_5 1
+E Noeud_7 Noeud_5 1
+E Noeud_7 Noeud_8 1
+E Noeud_7 Noeud_9 1
+E Noeud_8 Noeud_7 1
+E Noeud_8 Noeud_10 1
+E Noeud_9 Noeud_7 1
+E Noeud_9 Noeud_10 1
+E Noeud_10 Noeud_8 1
+E Noeud_10 Noeud_9 1
+E Noeud_10 Noeud_22_Metro 1
+E Noeud_22_Metro Noeud_34_Station_10_rue_Rouge 1
+E Noeud_34_Station_10_rue_Rouge Noeud_12 1
+E Noeud_4 Noeud_33_Station_22_rue_Verte 1
+E Noeud_33_Station_22_rue_Verte Noeud_11 1
+E Noeud_11 Noeud_12 1
+E Noeud_12 Noeud_13 1
+E Noeud_13 Noeud_23_Metro 1
+E Noeud_23_Metro Noeud_35_Station_8_rue_Mauve 1
+E Noeud_35_Station_8_rue_Mauve Noeud_11 1
+E Noeud_32_Station_3_rue_Marron Noeud_1 1
+
